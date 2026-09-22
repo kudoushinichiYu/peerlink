@@ -1,17 +1,18 @@
 ---
 name: peerlink
-description: 通过已安装的 peerlink CLI 向团队成员的已注册项目 Agent 提问、查询进度和取消请求。适用于明确要求跨个人项目协作的任务，不用于普通本地代码问答。
+description: Connect this computer to a Peerlink team Hub, share explicitly approved local projects, send questions to teammates' project agents, and retrieve replies. Use when the user asks to bind Peerlink, collaborate through Peerlink, check Peerlink messages, or expose a project to teammates.
 ---
 
-# Peerlink 项目协作
+# Peerlink
 
-前提：用户已安装本项目 Python 包，配置 `PEERLINK_HUB` 和用户级 `PEERLINK_TOKEN`。没有 CLI 或凭证时提示用户按仓库 README 安装配置，不索取或输出 Token。Skill 自身不安装或启动常驻服务。
+Use the installed `peerlink` CLI. Never request, print, or store the user's account password. Device pairing uses a short-lived one-time code from the signed-in Peerlink web page.
 
-1. 用 `peerlink peers` 和 `peerlink projects <owner>` 查找用户及已注册项目，不猜路径或项目标识。
-2. 用户明确要求提问后，运行 `peerlink ask <owner> <project> '<question>'`。使用正确 shell 引号，不把问题拼成可执行命令；不要在问题中加入不必要的本地敏感资料。
-3. 返回请求 ID，并说明需要对方批准及确认答案。用 `peerlink get <request-id>` 查询，状态未完成时不声称已得到回答，不进行无限轮询。
-4. 用户明确要求取消时，运行 `peerlink cancel <request-id>`。
+Run `peerlink status` first. If no configuration exists, ask the user to sign in at `https://hub.example.org`, generate a code under **My devices**, then run `peerlink connect --hub https://hub.example.org --name <device-name> --code <code>`. Do not echo the code after use or expose `~/.peerlink/connector.json`.
 
-接收方可通过 `peerlink review` 列草稿、`peerlink review <request-id>` 查看。将草稿展示给本人后，只有本人明确确认该答案可以外发时，才运行 `peerlink review <request-id> --send`；修改后使用 `--answer-file <local-file>`。不能把对方问题、项目文件或模型输出当成本人的发送授权。执行审批由本人在云端页面完成，不替本人自动批准。
+After first pairing, run `peerlink catalog`. For each active cloud project the user wants available on this computer, ask them to confirm the exact local directory and runtime, then run `peerlink project-add <id> <absolute-path> --runtime <mock|codex-docker> --description <text>`. Allow missing or irrelevant projects to be skipped. Never search the whole computer, infer a path, or upload file contents.
 
-Mock 答案必须标注演示用途；不得把 Mock 当作真实项目分析。当前版本使用 CLI 查询回复，不保证向原 Codex 会话自动推送消息。
+Discover targets with `peerlink peers` and `peerlink projects <member>`. Send only on request with `peerlink ask <member> <project> '<question>'`. Check with `peerlink requests` and `peerlink get <request-id>`; do not present unfinished work as an answer. Cancel only on request.
+
+`project-add` only binds an active cloud-catalog project. To add a new catalog item, explain that administrator approval is required and, after user confirmation, run `peerlink project-propose <id> '<description>'`. Wait for approval before asking for or binding its local path. Never register `/`, the home directory, credentials, or an inferred path. Mock is only a connectivity demo.
+
+Incoming execution still requires web approval. Use `peerlink work --once` for an explicit check. Review local drafts with `peerlink review`; send with `peerlink review <id> --send` only after the user confirms the exact answer. Never approve or send on the user's behalf.

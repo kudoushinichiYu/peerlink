@@ -1,7 +1,9 @@
 import argparse
+import getpass
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 
 from peerlink.client import Client
@@ -21,6 +23,8 @@ def main():
     init_admin.add_argument("--db", default=os.environ.get("PEERLINK_DB", ".peerlink/hub.db"))
     setup = sub.add_parser("connect")
     setup.add_argument("--name", required=True)
+    setup.add_argument("--hub", default=os.environ.get("PEERLINK_HUB", "https://hub.example.org"))
+    setup.add_argument("--code", required=True)
     project = sub.add_parser("project-add")
     project.add_argument("id")
     project.add_argument("path")
@@ -28,6 +32,10 @@ def main():
     project.add_argument("--runtime", choices=["mock", "codex-docker"], default="mock")
     remove = sub.add_parser("project-remove")
     remove.add_argument("id")
+    sub.add_parser("catalog")
+    propose = sub.add_parser("project-propose")
+    propose.add_argument("id")
+    propose.add_argument("description")
     worker = sub.add_parser("work")
     worker.add_argument("--once", action="store_true")
     worker.add_argument("--auth-dir")
@@ -45,6 +53,10 @@ def main():
     ask.add_argument("project")
     ask.add_argument("question")
     sub.add_parser("requests")
+    sub.add_parser("status")
+    install_skill = sub.add_parser("skill-install")
+    install_skill.add_argument("--codex-home", default=os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
+    install_skill.add_argument("--force", action="store_true")
     get = sub.add_parser("get")
     get.add_argument("id")
     cancel = sub.add_parser("cancel")
@@ -56,11 +68,26 @@ def main():
         from peerlink.hub import create_app
         uvicorn.run(create_app(args.db), host=args.host, port=args.port)
         return
+    if args.command == "skill-install":
+        source = Path(__file__).parent / "bundled_skill"
+        target = Path(args.codex_home).expanduser().resolve() / "skills" / "peerlink"
+        if target.exists():
+            if not args.force:
+                parser.error(f"Skill 已存在：{target}；确认替换时使用 --force")
+            shutil.rmtree(target)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, target)
+        print(f"Peerlink Skill 已安装：{target}")
+        return
     if args.command == "init-admin":
         from peerlink.hub import Store
-        if not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", args.name):
-            parser.error("用户名只允许字母、数字、下划线和短横线，最长 80 字符")
-        print(Store(args.db).create_admin(args.name))
+        if not re.fullmatch(r"[a-zA-Z0-9._-]{1,80}", args.name):
+            parser.error("用户名只允许字母、数字、点、下划线和短横线，最长 80 字符")
+        password = getpass.getpass("管理员密码（至少 10 位）：")
+        if len(password) < 10 or password != getpass.getpass("再次输入密码："):
+            parser.error("密码少于 10 位或两次输入不一致")
+        Store(args.db).create_admin_password(args.name, password)
+        print("管理员账号已创建；请使用用户名和密码登录")
         return
     if args.command == "work":
         work(state, args.once, args.auth_dir)
@@ -83,16 +110,27 @@ def main():
         save_json(state / "connector.json", config)
         print("项目注册已更新")
         return
-    hub, token = os.environ.get("PEERLINK_HUB", "http://127.0.0.1:8000"), os.environ.get("PEERLINK_TOKEN")
-    if not token:
-        parser.error("先设置 PEERLINK_TOKEN；远程使用同时设置 HTTPS PEERLINK_HUB")
-    client = Client(hub, token)
     if args.command == "connect":
         if (state / "connector.json").exists():
             parser.error("此状态目录已注册设备；请使用原配置或选择新的 --state")
-        result = client.call("POST", "/api/devices", json={"name": args.name})
-        save_json(state / "connector.json", {**result, "hub": hub, "projects": {}})
-        print("本地设备注册完成；仅保存设备 Token，未保存用户 Token")
+        client = Client(args.hub)
+        result = client.call("POST", "/api/device-pair", json={"name": args.name, "code": args.code})
+        save_json(state / "connector.json", {**result, "hub": args.hub, "projects": {}})
+        print(f"本地设备已绑定账号 {result['owner']}；配对码已失效")
+        client.http.close()
+        return
+    config, client = configured(state)
+    if args.command == "status":
+        print(json.dumps({"owner": config["owner"], "device": config["id"],
+                          "hub": config["hub"], "projects": list(config["projects"])},
+                         ensure_ascii=False, indent=2))
+        return
+    if args.command == "catalog":
+        print(json.dumps(client.call("GET", "/api/catalog/projects"), ensure_ascii=False, indent=2))
+        return
+    if args.command == "project-propose":
+        print(json.dumps(client.call("POST", "/api/catalog/projects", json={
+            "id": args.id, "description": args.description}), ensure_ascii=False, indent=2))
         return
     if args.command == "peers":
         result = client.call("GET", "/api/peers")

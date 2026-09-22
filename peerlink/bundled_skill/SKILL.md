@@ -1,0 +1,18 @@
+---
+name: peerlink
+description: Connect this computer to a Peerlink team Hub, share explicitly approved local projects, send questions to teammates' project agents, and retrieve replies. Use when the user asks to bind Peerlink, collaborate through Peerlink, check Peerlink messages, or expose a project to teammates.
+---
+
+# Peerlink
+
+Use the installed `peerlink` CLI. Never request, print, or store the user's account password. Device pairing uses a short-lived one-time code from the signed-in Peerlink web page.
+
+Run `peerlink status` first. If no configuration exists, ask the user to sign in at `https://hub.example.org`, generate a code under **My devices**, then run `peerlink connect --hub https://hub.example.org --name <device-name> --code <code>`. Do not echo the code after use or expose `~/.peerlink/connector.json`.
+
+After first pairing, run `peerlink catalog`. For each active cloud project the user wants available on this computer, ask them to confirm the exact local directory and runtime, then run `peerlink project-add <id> <absolute-path> --runtime <mock|codex-docker> --description <text>`. Allow missing or irrelevant projects to be skipped. Never search the whole computer, infer a path, or upload file contents.
+
+Discover targets with `peerlink peers` and `peerlink projects <member>`. Send only on request with `peerlink ask <member> <project> '<question>'`. Check with `peerlink requests` and `peerlink get <request-id>`; do not present unfinished work as an answer. Cancel only on request.
+
+`project-add` only binds an active cloud-catalog project. To add a new catalog item, explain that administrator approval is required and, after user confirmation, run `peerlink project-propose <id> '<description>'`. Wait for approval before asking for or binding its local path. Never register `/`, the home directory, credentials, or an inferred path. Mock is only a connectivity demo.
+
+Incoming execution still requires web approval. Use `peerlink work --once` for an explicit check. Review local drafts with `peerlink review`; send with `peerlink review <id> --send` only after the user confirms the exact answer. Never approve or send on the user's behalf.
