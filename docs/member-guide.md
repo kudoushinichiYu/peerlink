@@ -11,7 +11,7 @@ This handbook covers registration, Codex plugin installation, device pairing, lo
 
    ```bash
    python3 -m pip install --user https://hub.example.org/downloads/peerlink-0.2.0-py3-none-any.whl
-   codex plugin marketplace add kudoushinichiYu/AI2AI --ref main
+   codex plugin marketplace add kudoushinichiYu/peerlink --ref main
    codex plugin add peerlink@peerlink-team
    ```
 
