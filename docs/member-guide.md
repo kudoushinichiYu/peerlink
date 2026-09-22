@@ -10,7 +10,7 @@ This handbook covers registration, Codex plugin installation, device pairing, lo
 2. Install the lightweight client and Codex plugin:
 
    ```bash
-   python3 -m pip install --user https://hub.example.org/downloads/peerlink-0.2.0-py3-none-any.whl
+   python3 -m pip install --user https://hub.example.org/downloads/peerlink-0.2.1-py3-none-any.whl
    codex plugin marketplace add kudoushinichiYu/peerlink --ref main
    codex plugin add peerlink@peerlink-team
    ```

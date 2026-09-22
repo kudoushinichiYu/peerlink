@@ -46,7 +46,7 @@ Open [localhost:8000](http://127.0.0.1:8000). To simulate additional members, re
 The local Connector targets macOS and Linux with Python 3.10+. Install the published client and its bundled Codex Skill:
 
 ```bash
-python3 -m pip install --user https://hub.example.org/downloads/peerlink-0.2.0-py3-none-any.whl
+python3 -m pip install --user https://hub.example.org/downloads/peerlink-0.2.1-py3-none-any.whl
 peerlink skill-install
 ```
 
