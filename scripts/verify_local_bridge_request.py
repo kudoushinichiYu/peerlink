@@ -39,9 +39,9 @@ async def wait_for_ready(client, owner, project):
     raise RuntimeError("本机 Bridge 未连接到临时 Relay")
 
 
-async def run_probe(source, owner, project, root, minutes):
+async def run_probe(source, owner, expected_hub, project, root, minutes):
     original = json.loads((source / "connector.json").read_text())
-    if original.get("owner") != owner or original.get("hub") != "https://hub.example.org":
+    if original.get("owner") != owner or original.get("hub") != expected_hub:
         raise ValueError("状态目录不是预期的线上配对身份")
     if not original.get("token") or not original.get("id"):
         raise ValueError("状态目录缺少配对设备凭证")
@@ -132,7 +132,8 @@ def main():
     parser = argparse.ArgumentParser(description="Peerlink local interactive request probe")
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--owner", required=True)
-    parser.add_argument("--project", default="demo-project")
+    parser.add_argument("--hub", required=True, help="Expected URL of the paired Hub")
+    parser.add_argument("--project", required=True)
     parser.add_argument("--minutes", type=int, default=20)
     args = parser.parse_args()
     if not 1 <= args.minutes <= 60:
@@ -142,7 +143,7 @@ def main():
     bridge_client.notify = lambda *_: None
     try:
         with tempfile.TemporaryDirectory(prefix="peerlink-local-request-") as directory:
-            asyncio.run(run_probe(args.state.expanduser().resolve(), args.owner,
+            asyncio.run(run_probe(args.state.expanduser().resolve(), args.owner, args.hub,
                                   args.project, Path(directory), args.minutes))
     finally:
         bridge_client.notify = original_notify

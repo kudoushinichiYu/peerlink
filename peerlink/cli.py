@@ -13,7 +13,7 @@ import httpx
 from peerlink.client import Client
 from peerlink.connector import (configured, desktop_context, desktop_submit, review,
                                 save_json, work)
-from peerlink.releases import PUBLIC_HUB, check_releases
+from peerlink.releases import DEFAULT_HUB, check_releases
 from peerlink.service import install_service, remove_service, service_status
 
 
@@ -40,7 +40,7 @@ def main():
     init_admin.add_argument("--db", default=os.environ.get("PEERLINK_DB", ".peerlink/hub.db"))
     setup = sub.add_parser("connect")
     setup.add_argument("--name", required=True)
-    setup.add_argument("--hub", default=os.environ.get("PEERLINK_HUB", "https://hub.example.org"))
+    setup.add_argument("--hub", default=os.environ.get("PEERLINK_HUB", DEFAULT_HUB))
     setup.add_argument("--code", required=True)
     project = sub.add_parser("project-add")
     project.add_argument("id")
@@ -248,7 +248,7 @@ def main():
         try:
             hub = (
                 json.loads(config_path.read_text())["hub"] if config_path.is_file()
-                else os.environ.get("PEERLINK_HUB", PUBLIC_HUB)
+                else os.environ.get("PEERLINK_HUB", DEFAULT_HUB)
             )
             result = check_releases(hub)
         except (httpx.HTTPError, OSError, KeyError, ValueError):

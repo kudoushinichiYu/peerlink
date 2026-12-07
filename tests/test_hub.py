@@ -15,14 +15,6 @@ from peerlink.hub import create_app, digest
 from peerlink.releases import PLUGIN_VERSION
 
 
-def test_public_page_redirects_http_domain_to_https(tmp_path):
-    client = TestClient(create_app(tmp_path / "hub.db"))
-    page = client.get("/")
-    assert page.status_code == 200
-    assert 'location.protocol==="http:"' in page.text
-    assert 'https://hub.example.org' in page.text
-
-
 def test_workspace_explains_new_member_setup_and_account_isolation(tmp_path):
     client = TestClient(create_app(tmp_path / "hub.db"))
 

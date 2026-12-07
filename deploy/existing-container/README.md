@@ -49,3 +49,5 @@ Replace `CONTAINER_IP` and `SSH_HOST` with verified values. Open `http://127.0.0
 Only the Hub moves to the shared server. Members sharing local projects still run their own Connector. Installing this service does not automatically configure real model credentials, register projects, or validate an experimental runtime.
 
 迁移到共享服务器的是 Hub；开放本地项目的成员仍需运行各自的 Connector。此部署不会自动配置真实模型凭证、注册项目或完成实验性 Runtime 验收。
+
+For the optional port-publish service, set `PEERLINK_CONTAINER` and `PEERLINK_HOST_IP` in `/etc/peerlink/port-publish.env`. Set `PEERLINK_PORT` to match the Hub listener (default 18083).

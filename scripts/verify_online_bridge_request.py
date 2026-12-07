@@ -31,9 +31,9 @@ async def wait_for_agent(client, owner, project):
     raise RuntimeError("线上 Bridge 未将临时 Agent 标记为在线")
 
 
-async def run_probe(source, owner, project, minutes):
+async def run_probe(source, owner, expected_hub, project, minutes):
     original = json.loads((source / "connector.json").read_text())
-    if original.get("owner") != owner or original.get("hub") != "https://hub.example.org":
+    if original.get("owner") != owner or original.get("hub") != expected_hub:
         raise ValueError("状态目录不是预期的线上配对身份")
     if not original.get("token") or not original.get("id"):
         raise ValueError("状态目录缺少配对设备凭证")
@@ -126,12 +126,13 @@ def main():
     parser = argparse.ArgumentParser(description="Peerlink online human-approved Bridge probe")
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--owner", required=True)
-    parser.add_argument("--project", default="demo-project")
+    parser.add_argument("--hub", required=True, help="Expected URL of the paired Hub")
+    parser.add_argument("--project", required=True)
     parser.add_argument("--minutes", type=int, default=45)
     args = parser.parse_args()
     if not 1 <= args.minutes <= 60:
         parser.error("--minutes 必须在 1 到 60 之间")
-    asyncio.run(run_probe(args.state.expanduser().resolve(), args.owner,
+    asyncio.run(run_probe(args.state.expanduser().resolve(), args.owner, args.hub,
                           args.project, args.minutes))
 
 

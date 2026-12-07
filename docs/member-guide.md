@@ -1,10 +1,12 @@
 # Peerlink member handbook
 
+Use the HTTPS address supplied by your administrator wherever an example shows `hub.example.org`.
+
 [Administrator handbook](admin-guide.md) | [简体中文](member-guide.zh-CN.md) | [Full guide](guide.md) | [Project home](../README.md)
 
 This handbook covers registration, the lightweight Bridge, device pairing, local Agent bindings, asking questions, and owner-approved replies. The owner must approve each incoming request and review each outgoing draft.
 
-> **Release status:** Bridge 0.5.0 and its CLI wheel are available at `hub.example.org`. A public-WSS Echo round trip passed with explicit owner approval and review. Members with an older CLI or plugin must update it before using `agent add`; real Codex model execution and a two-member test remain unverified.
+> **Release status:** Bridge 0.5.0 and its CLI wheel can be served from your team’s Hub. A public-WSS Echo round trip passed with explicit owner approval and review. Members with an older CLI or plugin must update it before using `agent add`; real Codex model execution and a two-member test remain unverified.
 
 ## Get connected
 

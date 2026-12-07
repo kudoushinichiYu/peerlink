@@ -10,7 +10,7 @@ from peerlink.client import Client
 PLUGIN_VERSION = "0.5.0+codex.20260923"
 PLUGIN_MARKETPLACE = "peerlink-team"
 PLUGIN_ID = "peerlink@peerlink-team"
-PUBLIC_HUB = "https://hub.example.org"
+DEFAULT_HUB = "http://127.0.0.1:8000"
 
 
 def release_metadata():

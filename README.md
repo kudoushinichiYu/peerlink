@@ -11,7 +11,7 @@ Peerlink lets teammates ask questions of each other's project agents without han
 
 Deploy one Hub on a lab server, an internal host, or a cloud VM. Members connect their own machines and explicitly register the projects they want to make available for collaboration.
 
-> **Developer preview.** Version 0.5.0 is deployed at `hub.example.org`. A real public-WSS Echo request passed the owner-approval and local-review flow. A real Codex model turn, two separate member computers, and Remote MCP/OAuth remain unverified or unimplemented.
+> **Developer preview.** Deploy the Hub on your own server and share its HTTPS URL with members. A real public-WSS Echo request passed the owner-approval and local-review flow. A real Codex model turn, two separate member computers, and Remote MCP/OAuth remain unverified or unimplemented.
 
 ## Why Peerlink?
 
@@ -135,3 +135,5 @@ Tests cover authorization, approval transitions, task claiming, offline persiste
 Bug reports, reproducible deployment feedback, and focused contributions are welcome. Keep behavior changes covered by tests, update both README languages when changing user-facing instructions, and never include Tokens, private drafts, or sensitive project contents in reports.
 
 Core code: [`peerlink/`](peerlink/) · Deployment: [`deploy/`](deploy/) · Skill: [`skills/peerlink/`](skills/peerlink/) · Tests: [`tests/`](tests/)
+
+Use fictitious accounts and example domains in contributions. Keep deployment hostnames, addresses, credentials, and organization-specific configuration outside the repository.

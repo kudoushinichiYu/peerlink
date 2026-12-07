@@ -25,11 +25,11 @@ from peerlink.connector import save_json
 from peerlink.hub import Store, create_app, digest
 
 
-async def verify(source, expected_owner, project, root, notifications):
+async def verify(source, expected_owner, expected_hub, project, root, notifications):
     config = json.loads((source / "connector.json").read_text())
     if config.get("owner") != expected_owner:
-        raise ValueError("状态目录与预期 团队 身份不符")
-    if config.get("hub") != "https://hub.example.org":
+        raise ValueError("状态目录与预期成员身份不符")
+    if config.get("hub") != expected_hub:
         raise ValueError("状态目录不是预期的线上配对设备")
     if not config.get("token") or not config.get("id"):
         raise ValueError("状态目录缺少配对设备凭证")
@@ -130,7 +130,8 @@ def main():
     parser = argparse.ArgumentParser(description="Local Peerlink Bridge identity transport probe")
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--owner", required=True)
-    parser.add_argument("--project", default="demo-project")
+    parser.add_argument("--hub", required=True, help="Expected URL of the paired Hub")
+    parser.add_argument("--project", required=True)
     args = parser.parse_args()
     notifications = []
     import peerlink.bridge.client as bridge_client
@@ -138,7 +139,7 @@ def main():
     bridge_client.notify = lambda title, message: notifications.append((title, message))
     try:
         with tempfile.TemporaryDirectory(prefix="peerlink-local-link-") as directory:
-            result = asyncio.run(verify(args.state.expanduser().resolve(), args.owner,
+            result = asyncio.run(verify(args.state.expanduser().resolve(), args.owner, args.hub,
                                         args.project, Path(directory), notifications))
         print(json.dumps(result, ensure_ascii=False, indent=2))
     finally:

@@ -5,6 +5,8 @@ description: Connect this computer to a Peerlink team Hub, share explicitly appr
 
 # Peerlink
 
+Use the HTTPS address supplied by your administrator wherever an example shows `hub.example.org`.
+
 Use the installed `peerlink` CLI. Never request, print, or store the user's account password. Device pairing uses a short-lived one-time code from the signed-in Peerlink web page.
 
 Run `peerlink status` first. If no configuration exists, ask the user to sign in at `https://hub.example.org`, generate a code under **My devices**, then run `peerlink connect --hub https://hub.example.org --name <device-name> --code <code>`. Do not echo the code after use or expose `~/.peerlink/connector.json`.

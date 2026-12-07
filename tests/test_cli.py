@@ -76,3 +76,19 @@ def test_rebind_rejects_unknown_agent_and_broad_or_missing_paths(tmp_path, monke
     old, new = rebind_agent(state, "demo-project", project)
     assert (old, new) == (str(home.parent), str(project))
     assert load_agents(state)["demo-project"]["allowlist"] == ["alice.dev"]
+
+
+@pytest.mark.parametrize("configured_hub, expected_hub", [
+    (None, "http://127.0.0.1:8000"),
+    ("https://team.example.org", "https://team.example.org"),
+])
+def test_unpaired_update_check_uses_configured_or_local_hub(tmp_path, monkeypatch,
+                                                           configured_hub, expected_hub):
+    monkeypatch.delenv("PEERLINK_HUB", raising=False)
+    if configured_hub:
+        monkeypatch.setenv("PEERLINK_HUB", configured_hub)
+    checked = []
+    monkeypatch.setattr("peerlink.cli.check_releases", checked.append)
+    monkeypatch.setattr(sys, "argv", ["peerlink", "--state", str(tmp_path), "update-check"])
+    main()
+    assert checked == [expected_hub]

@@ -1,10 +1,11 @@
 [Unit]
-Description=Publish Peerlink from application-container to the host network
+Description=Publish Peerlink from its container to the host network
 After=docker.service
 Requires=docker.service
 
 [Service]
 Type=oneshot
+EnvironmentFile=/etc/peerlink/port-publish.env
 RemainAfterExit=yes
 ExecStart=/usr/local/sbin/peerlink-port-publish start
 ExecStop=/usr/local/sbin/peerlink-port-publish stop

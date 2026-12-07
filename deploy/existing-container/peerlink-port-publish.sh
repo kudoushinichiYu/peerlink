@@ -1,9 +1,9 @@
 #!/bin/sh
 set -eu
 
-container_name="application-container"
-host_ip="192.0.2.10"
-host_port="18083"
+container_name="${PEERLINK_CONTAINER:?set PEERLINK_CONTAINER}"
+host_ip="${PEERLINK_HOST_IP:?set PEERLINK_HOST_IP}"
+host_port="${PEERLINK_PORT:-18083}"
 
 container_ip="$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$container_name")"
 bridge_name="$(ip route get "$container_ip" | awk '{for (field_number = 1; field_number <= NF; field_number++) if ($field_number == "dev") { print $(field_number + 1); exit }}')"

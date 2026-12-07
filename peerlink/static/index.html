@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081c24">
-  <script>if(location.protocol==="http:"&&location.hostname==="hub.example.org")location.replace("https://hub.example.org"+location.pathname+location.search+location.hash)</script>
   <title>Peerlink · 团队项目协作</title>
   <style>
     :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#142b35;background:#edf3f4;line-height:1.55;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#142b35;--muted:#657c84;--line:#dce7e9;--teal:#087f79;--teal-dark:#075a5b;--mint:#a7f3d0;--blue:#6cb9e8;--surface:#fff;--wash:#f5f9f9;--red:#b63e56;--shadow:0 16px 50px #0b29300d}
@@ -29,7 +28,7 @@
         <div class="brand"><span class="brand-mark">PL</span><span>Peerlink<small>TEAM PROJECT NETWORK</small></span></div>
         <div class="eyebrow">把团队项目连接起来</div>
         <h1>让项目 Agent<br><span>安全地彼此协作</span></h1>
-        <p>先用 团队 账号加入团队，再把自己的电脑连接到项目。项目文件留在本机，是否执行、是否发送答案，都由人确认。</p>
+        <p>先用团队账号加入团队，再把自己的电脑连接到项目。项目文件留在本机，是否执行、是否发送答案，都由人确认。</p>
         <div class="value-points">
           <div class="value-point"><strong>① 登录团队</strong>账号与电脑分开绑定</div>
           <div class="value-point"><strong>② 连接项目</strong>只登记你确认的目录</div>
@@ -142,14 +141,14 @@
       </section>
 
       <section id="view-security" class="view-panel" data-view-panel="security" hidden>
-        <div class="section-heading"><h2>账号安全</h2><p>账号使用 团队 用户名和 Peerlink 密码；电脑设备凭证与登录密码分开保存。</p></div>
+        <div class="section-heading"><h2>账号安全</h2><p>账号使用团队用户名和 Peerlink 密码；电脑设备凭证与登录密码分开保存。</p></div>
         <section class="panel-card account-security-grid"><h2>修改密码</h2><p>修改后会退出其他登录会话，需要重新登录。</p><div class="field"><label for="current-password">当前密码</label><input id="current-password" type="password" autocomplete="current-password"></div><div class="field"><label for="new-password">新密码（至少 10 位）</label><input id="new-password" type="password" minlength="10" maxlength="128" autocomplete="new-password"></div><div class="field"><label for="confirm-new-password">再次输入新密码</label><input id="confirm-new-password" type="password" autocomplete="new-password"></div><button type="button" id="change-password" class="primary">修改密码并退出其他会话</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h2>登录会话</h2><p>在不方便逐台退出时，可以一次退出所有登录设备。</p><button type="button" id="revoke-sessions" class="danger" style="margin-top:12px">退出所有登录设备</button></section>
       </section>
 
       <section id="view-admin" class="view-panel" data-view-panel="admin" hidden>
         <div class="section-heading"><h2>管理员工作台</h2><p>这里只放需要管理员处理的成员审批与团队治理操作。</p></div>
         <div class="admin-note"><span class="step-number">✦</span><span><b>管理员权限</b> 可以批准/停用成员，并审核团队项目目录。普通成员不会看到此页面。</span></div>
-        <section class="panel-card"><div class="panel-heading"><div><h2>成员审批与账号</h2><p>先核实 团队 用户名，再批准加入或管理现有账号。</p></div><button type="button" id="refresh-users" class="secondary">刷新成员</button></div><div id="users" class="item-list"></div></section>
+        <section class="panel-card"><div class="panel-heading"><div><h2>成员审批与账号</h2><p>先核实团队用户名，再批准加入或管理现有账号。</p></div><button type="button" id="refresh-users" class="secondary">刷新成员</button></div><div id="users" class="item-list"></div></section>
       </section>
     </main>
   </div>

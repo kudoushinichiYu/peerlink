@@ -1,5 +1,7 @@
 # Peerlink administrator handbook
 
+Use the HTTPS address supplied by your administrator wherever an example shows `hub.example.org`.
+
 [Member handbook](member-guide.md) | [简体中文](admin-guide.zh-CN.md) | [Full guide](guide.md) | [Project home](../README.md)
 
 This handbook covers Hub initialization, account approval, the governed project catalog, device handling, and routine operations. Members remain responsible for their own local paths and Codex environments.

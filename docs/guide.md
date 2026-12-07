@@ -1,5 +1,7 @@
 # Peerlink user and deployment guide
 
+Use the HTTPS address supplied by your administrator wherever an example shows `hub.example.org`.
+
 **English** | [简体中文](guide.zh-CN.md) | [Administrator handbook](admin-guide.md) | [Member handbook](member-guide.md) | [Project home](../README.md)
 
 This guide covers shared-server deployment, member setup, collaboration, the Codex Desktop Skill, optional experimental Docker execution, and operations. Run shell commands from the repository root. Replace values inside angle brackets with actual values before running commands.
